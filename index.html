@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shinkanzen Master N2 Dokkai - Phần 2.2 Thông báo (Luyện tập 47–49)</title>
+  <style>
+    :root {
+      --pink-dark: #c95679;
+      --pink-mid: #e28da7;
+      --pink-soft: #fff0f4;
+      --pink-border: #f3cdd9;
+      --text-main: #2f2327;
+      --text-sub: #7a5f68;
+      --ok-bg: #e8f8ee;
+      --ok-border: #2f9e5b;
+      --ok-text: #1c5c36;
+      --err-bg: #fdeaea;
+      --err-border: #d94848;
+      --err-text: #7d2323;
+      --reading-size: 18.5px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 228, 236, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(248, 187, 208, 0.85) 0%, transparent 45%),
+        linear-gradient(135deg, #fde2e9 0%, #f8d4e0 50%, #f5e1ea 100%);
+      overflow-x: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      background: linear-gradient(135deg, #ffc2d4 0%, #ff9ebb 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0.75; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(55px); opacity: 0.15; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 26px;
+      padding: 26px 30px 30px;
+      box-shadow: 0 20px 50px rgba(201, 86, 121, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #f4d5df;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      border: 1.5px solid var(--pink-border);
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tool-btn:hover { background: #ffe2ea; }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--pink-dark);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(201, 86, 121, 0.28);
+    }
+    .tab-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .passage-card {
+      background: #fff9fb;
+      border: 1.5px solid var(--pink-border);
+      border-left: 6px solid var(--pink-dark);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .passage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--pink-dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .source-text {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-style: italic;
+    }
+
+    .paragraph-block {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #f0d7e0;
+    }
+    .paragraph-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .jp-text {
+      font-size: var(--reading-size);
+      line-height: 1.85;
+      color: #24191c;
+    }
+
+    .vi-trans {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: #fff0f4;
+      border-radius: 10px;
+      font-size: calc(var(--reading-size) - 2.5px);
+      line-height: 1.6;
+      color: #5d3e48;
+      border-left: 3px solid var(--pink-mid);
+    }
+    .vi-trans.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .question-card {
+      background: #fff;
+      border: 1.5px solid #f0d7e0;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .q-title {
+      font-size: calc(var(--reading-size) - 1px);
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 4px;
+    }
+
+    .q-vi {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      display: none;
+    }
+    .q-vi.show { display: block; }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #ebd0da;
+      background: #fff;
+      font-size: calc(var(--reading-size) - 1.5px);
+      line-height: 1.55;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .opt-num {
+      font-weight: 800;
+      color: var(--pink-dark);
+      min-width: 24px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--pink-dark);
+      background: #fff6f9;
+      transform: translateY(-1px);
+    }
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+    .opt-btn.correct .opt-num { color: var(--ok-text); }
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+    .opt-btn.wrong .opt-num { color: var(--err-text); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      min-width: 170px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      border: 1.5px solid var(--pink-border);
+      transition: all 0.18s;
+    }
+    .toggle-btn.active {
+      background: var(--pink-dark);
+      color: #fff;
+      border-color: var(--pink-dark);
+    }
+    .toggle-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .panel {
+      display: none;
+      background: #fff9fb;
+      border: 1.5px dashed #e5b3c4;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .panel.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 10px;
+    }
+
+    .exp-item { margin-bottom: 8px; }
+    .exp-wrong-list { padding-left: 18px; color: #5b434b; }
+    .exp-wrong-list li { margin-bottom: 4px; }
+
+    table.vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    table.vocab-table th, table.vocab-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f2d5df;
+      text-align: left;
+    }
+    table.vocab-table th {
+      background: #ffe9f0;
+      color: var(--pink-dark);
+      font-weight: 800;
+    }
+    .hv-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink-dark);
+      background: #fff0f4;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 10px;
+    }
+    .nav-step-btn {
+      border: none;
+      background: var(--pink-dark);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .nav-step-btn:hover:not(:disabled) { background: #b44668; }
+
+    .finish-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 24px;
+      background: #fff9fb;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 22px;
+      margin: 10px 0 18px;
+      animation: fadeIn 0.35s ease;
+    }
+    .finish-screen.show { display: block; }
+    .finish-icon { font-size: 60px; margin-bottom: 12px; }
+    .finish-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 12px;
+    }
+    .finish-score {
+      display: inline-block;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ok-text);
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-border);
+      padding: 8px 22px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .finish-msg {
+      font-size: 16px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .finish-btn {
+      border: none;
+      background: var(--pink-dark);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 6px 16px rgba(201, 86, 121, 0.25);
+    }
+    .finish-btn:hover { background: #b44668; transform: translateY(-1px); }
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-header">
+      <div>
+        <div class="brand-title">🌸 Shinkanzen Master N2 Dokkai — お知らせ (Thông báo)</div>
+        <div class="brand-sub">Phần 2.2 Dạng 2: Tìm kiếm thông tin • Luyện tập 47–49</div>
+      </div>
+      <div class="toolbar">
+        <button class="tool-btn" onclick="changeFont(-1)" title="Giảm cỡ chữ">A-</button>
+        <button class="tool-btn" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+        <button class="tool-btn" onclick="resetCurrent()">Làm lại ↻</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs" id="navTabs"></div>
+
+    <div id="lessonContent"></div>
+
+    <div id="finishScreen" class="finish-screen">
+      <div class="finish-icon">🎉🌸🎉</div>
+      <div class="finish-title">Chúc mừng bạn đã hoàn thành!</div>
+      <div class="finish-score" id="finalScoreText">Kết quả: 0 / 0 câu đúng</div>
+      <p class="finish-msg">
+        Bạn đã hoàn thành <strong>Luyện tập 47–49</strong> thuộc <strong>Phần 2.2 — Dạng 2: Thông báo (お知らせ)</strong>.<br />
+        Cảm ơn bạn đã chăm chỉ luyện tập — chúc bạn học thật tốt và chinh phục thành công JLPT N2 nhé! 🌸
+      </p>
+      <button class="finish-btn" onclick="restartAll()">Luyện tập lại từ đầu ↻</button>
+    </div>
+
+    <div class="footer-nav">
+      <button class="nav-step-btn" id="prevBtn" onclick="goStep(-1)">← Bài trước</button>
+      <button class="nav-step-btn" id="nextBtn" onclick="goStep(1)">Bài tiếp theo →</button>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+  {
+    "id": 47,
+    "title": "練習47 (Luyện tập 47)",
+    "source": "Shinkanzen Master N2 Dokkai — Phần 2.2 Dạng 2: Thông báo (trang 102)",
+    "docType": "Thư nhắc thanh toán (お知らせ)",
+    "paragraphs": [
+      {
+        "jp": "ジョン・スミス様　　　　平成24年3月15日<br/>AAAコミュニケーションズ<br/><strong>料金お支払いのお願い（利用停止の予告について）</strong>",
+        "vi": "Kính gửi ông John Smith — Ngày 15/03/2012 (Heisei 24)<br/>AAA Communications<br/><strong>Đề nghị thanh toán cước phí (Thông báo trước về việc tạm ngừng dịch vụ)</strong>"
+      },
+      {
+        "jp": "拝啓　平素はAAAコミュニケーションズをご利用いただきまして、ありがとうございます。<br/>さて、お客様ご利用の弊社サービスに係る料金につきまして、平成24年03月15日現在お支払いの確認が取れておりません。",
+        "vi": "Kính thưa quý khách, xin chân thành cảm ơn quý khách đã luôn sử dụng dịch vụ của AAA Communications.<br/>Về cước phí dịch vụ của công ty chúng tôi mà quý khách đang sử dụng, tính đến ngày 15/03/2012 chúng tôi vẫn chưa xác nhận được việc thanh toán."
+      },
+      {
+        "jp": "恐れ入りますが、本状にて下記利用停止予定日前日までに最寄りのコンビニエンスストアでお支払いいただきますよう、お願いいたします。<br/>お支払いがない場合、下記予定日にて弊社サービスのご利用を停止させていただきますので、ご注意ください。<br/>尚、行き違いによりお支払い済みの場合は何とぞご容赦ください。",
+        "vi": "Rất mong quý khách thông cảm, qua thư này xin quý khách vui lòng thanh toán tại cửa hàng tiện lợi gần nhất chậm nhất là ngày hôm trước ngày dự kiến tạm ngừng dịch vụ dưới đây.<br/>Nếu không thanh toán, dịch vụ của chúng tôi sẽ bị tạm ngừng vào ngày dự kiến dưới đây nên xin quý khách lưu ý.<br/>Ngoài ra, nếu quý khách đã thanh toán rồi nhưng do lệch thời gian thông báo, kính mong quý khách bỏ qua."
+      },
+      {
+        "jp": "<strong>利用停止予定日：平成24年3月31日</strong>　　敬具",
+        "vi": "<strong>Ngày dự kiến tạm ngừng sử dụng: 31/03/2012</strong> — Trân trọng"
+      }
+    ],
+    "notes": [],
+    "question": "問い：スミスさんはこの手紙を受け取った。しなければならないことは何か。",
+    "question_vi": "Câu hỏi: Ông Smith nhận được lá thư này. Việc ông ấy phải làm là gì?",
+    "options": [
+      "3月30日までに電話会社で料金を払う。",
+      "3月30日までにコンビニエンスストアで料金を払う。",
+      "3月31日に電話会社で料金を払う。",
+      "3月31日にコンビニエンスストアで料金を払う。"
+    ],
+    "correctIndex": 1,
+    "explanation": {
+      "purpose": "<strong>「下記利用停止予定日前日までに最寄りのコンビニエンスストアでお支払いいただきますよう、お願いいたします。」「利用停止予定日：平成24年3月31日」</strong>",
+      "point": "Cần đọc kỹ 2 thông tin then chốt:<br/>1) <strong>Hạn chót:</strong> Ngày dự kiến ngừng dịch vụ là 31/03, phải thanh toán <em>trước đó 1 ngày</em> (前日までに) → tức là chậm nhất <strong>ngày 30/03</strong>.<br/>2) <strong>Nơi thanh toán:</strong> Cửa hàng tiện lợi gần nhất (<strong>最寄りのコンビニエンスストア</strong>).",
+      "why_correct": "<strong>Đáp án 2 đúng:</strong> Khớp hoàn toàn cả hạn chót (30/03) và nơi thanh toán (cửa hàng tiện lợi).",
+      "why_wrong": [
+        "1: Sai địa điểm (phải trả tại cửa hàng tiện lợi, không phải công ty điện thoại).",
+        "3: Sai cả hạn chót (31/03 là ngày bị cắt dịch vụ) lẫn địa điểm.",
+        "4: Sai hạn chót (phải trả chậm nhất ngày 30/03, trước ngày bị ngừng dịch vụ)."
+      ]
+    },
+    "vocab": [
+      {
+        "word": "利用停止",
+        "hira": "りようていし",
+        "hv": "LỢI DỤNG ĐÌNH CHỈ",
+        "meaning": "tạm ngừng sử dụng (dịch vụ)"
+      },
+      {
+        "word": "予告",
+        "hira": "よこく",
+        "hv": "DỰ CÁO",
+        "meaning": "báo trước, thông báo trước"
+      },
+      {
+        "word": "平素は",
+        "hira": "へいそは",
+        "hv": "BÌNH TỐ",
+        "meaning": "bình thường, bấy lâu nay"
+      },
+      {
+        "word": "弊社",
+        "hira": "へいしゃ",
+        "hv": "TỆ XÃ",
+        "meaning": "công ty chúng tôi (khiêm nhường ngữ)"
+      },
+      {
+        "word": "本状",
+        "hira": "ほんじょう",
+        "hv": "BẢN TRẠNG",
+        "meaning": "thư này, văn bản này"
+      },
+      {
+        "word": "最寄り",
+        "hira": "もより",
+        "hv": "TỐI KÝ",
+        "meaning": "gần nhất"
+      },
+      {
+        "word": "行き違い",
+        "hira": "いきちがい",
+        "hv": "HÀNH VI",
+        "meaning": "sự hiểu lầm, lệch nhau (về thời gian)"
+      },
+      {
+        "word": "ご容赦ください",
+        "hira": "ごようしゃください",
+        "hv": "DUNG XÁ",
+        "meaning": "xin thứ lỗi, mong bỏ qua"
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "title": "練習48 (Luyện tập 48)",
+    "source": "Shinkanzen Master N2 Dokkai — Phần 2.2 Dạng 2: Thông báo (trang 103)",
+    "docType": "Thông báo đổi số tư vấn (お知らせ)",
+    "paragraphs": [
+      {
+        "jp": "<strong>新型インフルエンザの電話相談体制を変更します</strong>",
+        "vi": "<strong>Thay đổi hệ thống tư vấn qua điện thoại về cúm chủng mới</strong>"
+      },
+      {
+        "jp": "インフルエンザに関する相談や医療機関の案内などを行ってきた、電話窓口「新型インフルエンザ相談センター」は3月31日で終了しました。4月1日から、新型インフルエンザの相談は、最寄りの保健所（月〜金、9時〜17時、祝除く）で行っています。",
+        "vi": "Tổng đài điện thoại 'Trung tâm tư vấn cúm chủng mới' — nơi thực hiện tư vấn liên quan đến cúm và hướng dẫn cơ sở y tế — đã kết thúc hoạt động vào ngày 31/03. Từ ngày 01/04, việc tư vấn cúm chủng mới được thực hiện tại trung tâm y tế dự phòng gần nhất (Thứ 2 – Thứ 6, 9:00–17:00, trừ ngày lễ)."
+      },
+      {
+        "jp": "尚、医療機関の案内は、医療相談センター「ひまわり」03-329-6521（24時間）で、育児相談や小児救急相談など母子の健康に関する相談は、「母と子の健康相談室（小児救急相談）」03-329-5754（月〜金、17時〜22時、土・日・祝、9時〜17時）でお受けします。<br/>お問い合わせ：福祉保健局感染症対策課 03-329-6196",
+        "vi": "Ngoài ra, việc hướng dẫn cơ sở y tế do Trung tâm tư vấn y tế 'Himawari' 03-329-6521 (24 giờ) đảm nhận; còn các tư vấn liên quan đến sức khỏe mẹ và bé như tư vấn nuôi con hay cấp cứu nhi khoa do 'Phòng tư vấn sức khỏe Mẹ và Bé (Tư vấn cấp cứu nhi)' 03-329-5754 (Thứ 2 – Thứ 6: 17:00–22:00; Thứ 7, CN, ngày lễ: 9:00–17:00) tiếp nhận.<br/>Liên hệ: Phòng phòng chống bệnh truyền nhiễm, Cục Phúc lợi & Y tế 03-329-6196"
+      }
+    ],
+    "notes": [],
+    "question": "問い：子供が高熱を出した。インフルエンザかもしれない。今、日曜日の午後3時である。電話で相談できるのはどこか。",
+    "question_vi": "Câu hỏi: Con bị sốt cao, có thể bị cúm. Bây giờ là 3 giờ chiều Chủ nhật. Có thể gọi điện tư vấn ở đâu?",
+    "options": [
+      "「新型インフルエンザ相談センター」",
+      "自分のうちの近くの保健所",
+      "「ひまわり」",
+      "福祉保健局感染症対策課"
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "purpose": "<strong>「医療機関の案内は、医療相談センター『ひまわり』03-329-6521（24時間）で」</strong>",
+      "point": "Kiểm tra thời điểm <strong>Chủ nhật, 15:00</strong>:<br/>• 'Trung tâm tư vấn cúm chủng mới' → <strong>đã đóng cửa</strong> từ 31/03.<br/>• 'Hokenjo gần nhà' → chỉ làm <strong>Thứ 2 – Thứ 6</strong> (9:00–17:00).<br/>• 'Himawari' → hoạt động <strong>24 giờ</strong> (mở cả Chủ nhật).<br/>• 'Cục Phúc lợi & Y tế' → chỉ là nơi giải đáp thông tin chung về thông báo này (お問い合わせ).",
+      "why_correct": "<strong>Đáp án 3 đúng:</strong> 'Himawari' hoạt động 24/24 nên có thể gọi vào lúc 3 giờ chiều Chủ nhật.",
+      "why_wrong": [
+        "1: Đã kết thúc hoạt động từ ngày 31/03.",
+        "2: Chỉ tiếp nhận từ thứ 2 đến thứ 6, nghỉ Chủ nhật.",
+        "4: Không phải tổng đài tư vấn y tế/bệnh cúm."
+      ]
+    },
+    "vocab": [
+      {
+        "word": "新型インフルエンザ",
+        "hira": "しんがたインフルエンザ",
+        "hv": "TÂN HÌNH",
+        "meaning": "cúm chủng mới"
+      },
+      {
+        "word": "相談体制",
+        "hira": "そうだんたいせい",
+        "hv": "TƯƠNG ĐÀM THỂ CHẾ",
+        "meaning": "hệ thống tư vấn"
+      },
+      {
+        "word": "医療機関",
+        "hira": "いりょうきかん",
+        "hv": "Y LIỆU CƠ QUAN",
+        "meaning": "cơ sở y tế"
+      },
+      {
+        "word": "保健所",
+        "hira": "ほけんじょ",
+        "hv": "BẢO KIỆN SỞ",
+        "meaning": "trung tâm y tế cộng đồng"
+      },
+      {
+        "word": "小児救急",
+        "hira": "しょうにきゅうきゅう",
+        "hv": "TIỂU NHI CỨU CẤP",
+        "meaning": "cấp cứu nhi khoa"
+      },
+      {
+        "word": "感染症対策課",
+        "hira": "かんせんしょうたいさくか",
+        "hv": "CẢM NHIỄM CHỨNG ĐỐI SÁCH KHÓA",
+        "meaning": "phòng phòng chống bệnh truyền nhiễm"
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "title": "練習49 (Luyện tập 49)",
+    "source": "Shinkanzen Master N2 Dokkai — Phần 2.2 Dạng 2: Thông báo (trang 104–105)",
+    "docType": "Email diễn tập phòng chống thiên tai (お知らせ)",
+    "paragraphs": [
+      {
+        "jp": "宛先：zenshain@jpenx.co.jp　差出人：総務部 &lt;bousai@soumu.jpenx.co.jp&gt;<br/><strong>件名：防災訓練のお知らせ</strong>",
+        "vi": "Người nhận: toàn thể nhân viên — Người gửi: Phòng Tổng vụ<br/><strong>Tiêu đề: Thông báo về diễn tập phòng chống thiên tai</strong>"
+      },
+      {
+        "jp": "関係者各位<br/>本年度の防災訓練を以下のとおり実施いたしますので、お知らせいたします。<br/><strong>日時：</strong>平成23年9月15日（木曜日）午前10時00分〜午前10時40分<br/><strong>訓練内容：</strong>震度6の地震発生を想定した避難訓練<br/><strong>退避場所：</strong>建物西側駐車場",
+        "vi": "Kính gửi các bộ phận liên quan,<br/>Chúng tôi xin thông báo kế hoạch tổ chức diễn tập phòng chống thiên tai năm nay như sau:<br/><strong>Thời gian:</strong> Thứ 5, ngày 15/09/2011, 10:00–10:40 sáng<br/><strong>Nội dung:</strong> Diễn tập sơ tán giả định xảy ra động đất cấp độ 6<br/><strong>Nơi tập kết sơ tán:</strong> Bãi đỗ xe phía Tây tòa nhà"
+      },
+      {
+        "jp": "<strong>実施方法：</strong><br/>1. 非常ベルが鳴ったら、階段で建物外に出ること（エレベーターは使用しないこと）<br/>2. 退避場所（建物西側駐車場）で各所属部長のもとに集まること<br/>（部長は人数を確認し、防災訓練責任者に報告すること）<br/>3. 人数確認後、防災訓練責任者の指示により解散<br/>・訓練に際しては、防災訓練責任者の指示に従うこと<br/>・事前に防災訓練マニュアルに目を通しておくこと<br/>以上、よろしくお願いいたします。　総務部 町田孝（内線）3333",
+        "vi": "<strong>Cách thức thực hiện:</strong><br/>1. Khi chuông báo khẩn cấp reo, đi ra ngoài tòa nhà bằng cầu thang bộ (không sử dụng thang máy).<br/>2. Tập trung tại nơi sơ tán (bãi đỗ xe phía Tây tòa nhà) dưới sự tập hợp của trưởng bộ phận mình.<br/>(Trưởng bộ phận kiểm tra sĩ số và báo cáo cho người phụ trách diễn tập phòng chống thiên tai.)<br/>3. Sau khi xác nhận sĩ số, giải tán theo chỉ thị của người phụ trách diễn tập.<br/>• Trong khi diễn tập, tuân thủ chỉ thị của người phụ trách.<br/>• Đọc trước sổ tay hướng dẫn diễn tập phòng chống thiên tai.<br/>Trân trọng — Phòng Tổng vụ, Takashi Machida (Máy lẻ) 3333"
+      }
+    ],
+    "notes": [],
+    "question": "問い：社員であるリンさんは、防災訓練のメールを受け取った。9月15日にどのように避難すればいいか。",
+    "question_vi": "Câu hỏi: Nhân viên Lin nhận được email diễn tập phòng chống thiên tai. Vào ngày 15/09, bạn ấy phải sơ tán như thế nào?",
+    "options": [
+      "非常ベルが鳴ったら、エレベーターで建物の外に出る。そこで自分の部の部長の指示を待つ。",
+      "10時になったら、階段を降りて、西側の駐車場に行く。そこで防災訓練責任者の指示に従う。",
+      "非常ベルが鳴ったら、階段を使って建物の外に出る。西側駐車場で自分の部の部長を探し、そばに行く。",
+      "10時に非常ベルが鳴ったら、エレベーター横の階段を下りる。西側駐車場で人数を確認して部長に報告する。"
+    ],
+    "correctIndex": 2,
+    "explanation": {
+      "purpose": "<strong>「1. 非常ベルが鳴ったら、階段で建物外に出ること（エレベーターは使用しないこと）」「2. 退避場所（建物西側駐車場）で各所属部長のもとに集まること」</strong>",
+      "point": "Lọc đúng từng hành động của <strong>nhân viên bình thường (Lin)</strong>:<br/>• Khi chuông reo → đi bằng <em>cầu thang bộ</em> (không dùng thang máy).<br/>• Ra đến bãi đỗ xe phía Tây → tập trung chỗ <em>trưởng bộ phận mình</em> (各所属部長のもとに集まる).<br/>• Việc kiểm đếm sĩ số và báo cáo là trách nhiệm của <em>trưởng bộ phận</em>, không phải nhân viên.",
+      "why_correct": "<strong>Đáp án 3 đúng:</strong> Đúng từng bước của nhân viên: nghe chuông → đi thang bộ ra ngoài → tập trung tại bãi xe phía Tây chỗ trưởng bộ phận mình.",
+      "why_wrong": [
+        "1: Sai vì cấm sử dụng thang máy (エレベーターは使用しないこと).",
+        "2: Thiếu bước đợi chuông reo và bước tập trung chỗ trưởng bộ phận (chỉ ghi chung chung làm theo người phụ trách).",
+        "4: Sai vì việc kiểm đếm sĩ số và báo cáo là của trưởng bộ phận, không phải nhân viên."
+      ]
+    },
+    "vocab": [
+      {
+        "word": "防災訓練",
+        "hira": "ぼうさいくんれん",
+        "hv": "PHÒNG TAI HUẤN LUYỆN",
+        "meaning": "diễn tập phòng chống thiên tai"
+      },
+      {
+        "word": "震度",
+        "hira": "しんど",
+        "hv": "CHẤN ĐỘ",
+        "meaning": "cấp độ rung chấn (động đất)"
+      },
+      {
+        "word": "避難訓練",
+        "hira": "ひなんくんれん",
+        "hv": "TỴ NẠN HUẤN LUYỆN",
+        "meaning": "diễn tập sơ tán"
+      },
+      {
+        "word": "退避場所",
+        "hira": "たいひばしょ",
+        "hv": "THOÁI TỴ TRƯỜNG SỞ",
+        "meaning": "nơi tập kết sơ tán"
+      },
+      {
+        "word": "非常ベル",
+        "hira": "ひじょうベル",
+        "hv": "PHI THƯỜNG",
+        "meaning": "chuông báo động khẩn cấp"
+      },
+      {
+        "word": "所属部長",
+        "hira": "しょぞくぶちょう",
+        "hv": "SỞ THUỘC BỘ TRƯỞNG",
+        "meaning": "trưởng bộ phận mình trực thuộc"
+      },
+      {
+        "word": "解散",
+        "hira": "かいさん",
+        "hv": "GIẢI TÁN",
+        "meaning": "giải tán"
+      },
+      {
+        "word": "目を通す",
+        "hira": "めをとおす",
+        "hv": "MỤC THÔNG",
+        "meaning": "đọc qua, xem qua"
+      }
+    ]
+  }
+];
+    let currentIdx = 0;
+    let fontSize = 18.5;
+    let showTrans = false;
+    let showExp = false;
+    let showVocab = false;
+    let selectedMap = {};
+    let isFinished = false;
+
+    function createPetals() {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const s = Math.random() * 10 + 8;
+        p.style.width = s + 'px';
+        p.style.height = (s * 0.72) + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 8) + 's';
+        document.body.appendChild(p);
+      }
+    }
+
+    function changeFont(delta) {
+      fontSize = Math.max(15, Math.min(27, fontSize + delta));
+      document.documentElement.style.setProperty('--reading-size', fontSize + 'px');
+    }
+
+    function selectExercise(idx) {
+      isFinished = false;
+      currentIdx = idx;
+      showTrans = false;
+      showExp = false;
+      showVocab = false;
+      render();
+    }
+
+    function goStep(dir) {
+      if (isFinished && dir === -1) {
+        selectExercise(data.length - 1);
+        return;
+      }
+      const next = currentIdx + dir;
+      if (next >= 0 && next < data.length) {
+        selectExercise(next);
+      } else if (next === data.length && dir === 1) {
+        showFinishScreen();
+      }
+    }
+
+    function showFinishScreen() {
+      isFinished = true;
+      let correctCount = 0;
+      data.forEach((item, idx) => {
+        if (selectedMap[idx] === item.correctIndex) correctCount++;
+      });
+      const percent = Math.round((correctCount / data.length) * 100);
+      document.getElementById('finalScoreText').textContent = `Kết quả: ${correctCount} / ${data.length} câu đúng (${percent}%)`;
+      document.getElementById('lessonContent').classList.add('hidden');
+      document.getElementById('finishScreen').classList.add('show');
+      document.getElementById('prevBtn').disabled = false;
+      document.getElementById('prevBtn').textContent = '← Xem lại bài cuối';
+      document.getElementById('nextBtn').style.display = 'none';
+      renderTabs();
+    }
+
+    function restartAll() {
+      selectedMap = {};
+      selectExercise(0);
+    }
+
+    function resetCurrent() {
+      delete selectedMap[currentIdx];
+      showTrans = false;
+      showExp = false;
+      showVocab = false;
+      render();
+    }
+
+    function pickOption(optIdx) {
+      selectedMap[currentIdx] = optIdx;
+      render();
+    }
+
+    function togglePanel(type) {
+      if (type === 'trans') showTrans = !showTrans;
+      if (type === 'exp') showExp = !showExp;
+      if (type === 'vocab') showVocab = !showVocab;
+      render();
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById('navTabs');
+      nav.innerHTML = data.map((item, idx) => `
+        <button class="tab-btn ${(!isFinished && idx === currentIdx) ? 'active' : ''}" onclick="selectExercise(${idx})">
+          ${item.title}
+        </button>
+      `).join('');
+    }
+
+    function render() {
+      renderTabs();
+      const item = data[currentIdx];
+      const chosen = selectedMap[currentIdx];
+      const answered = chosen !== undefined;
+
+      const paragraphsHtml = item.paragraphs.map(p => `
+        <div class="paragraph-block">
+          <div class="jp-text">${p.jp}</div>
+          <div class="vi-trans ${showTrans ? 'show' : ''}"><strong>Dịch:</strong> ${p.vi}</div>
+        </div>
+      `).join('');
+
+      const optionsHtml = item.options.map((opt, idx) => {
+        let cls = 'opt-btn';
+        if (answered) {
+          if (idx === item.correctIndex) cls += ' correct';
+          else if (idx === chosen) cls += ' wrong';
+        }
+        return `
+          <button class="${cls}" ${answered ? 'disabled' : ''} onclick="pickOption(${idx})">
+            <span class="opt-num">${idx + 1}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const wrongHtml = item.explanation.why_wrong.map(w => `<li>${w}</li>`).join('');
+      const vocabRows = item.vocab.map(v => `
+        <tr>
+          <td><strong>${v.word}</strong></td>
+          <td>${v.hira}</td>
+          <td>${v.hv ? `<span class="hv-tag">${v.hv}</span>` : '—'}</td>
+          <td>${v.meaning}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('lessonContent').innerHTML = `
+        <div class="passage-card">
+          <div class="passage-meta">
+            <span class="badge">${item.docType} • ${item.title}</span>
+            <span class="source-text">${item.source}</span>
+          </div>
+          ${paragraphsHtml}
+        </div>
+
+        <div class="question-card">
+          <div class="q-title">${item.question}</div>
+          <div class="q-vi ${showTrans ? 'show' : ''}">${item.question_vi}</div>
+          <div class="options-grid">
+            ${optionsHtml}
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="toggle-btn ${showTrans ? 'active' : ''}" onclick="togglePanel('trans')">
+            🇻🇳 ${showTrans ? 'Ẩn dịch tiếng Việt' : 'Hiện dịch tiếng Việt'}
+          </button>
+          <button class="toggle-btn ${showExp ? 'active' : ''}" onclick="togglePanel('exp')">
+            💡 ${showExp ? 'Ẩn giải thích đáp án' : 'Xem giải thích đáp án'}
+          </button>
+          <button class="toggle-btn ${showVocab ? 'active' : ''}" onclick="togglePanel('vocab')">
+            📚 ${showVocab ? 'Ẩn từ vựng mới' : 'Tra từ vựng mới'}
+          </button>
+        </div>
+
+        <div class="panel ${showExp ? 'show' : ''}">
+          <div class="panel-title">💡 Phân tích thông tin & Giải thích đáp án</div>
+          <div class="exp-item">• <strong>Thông tin cốt lõi:</strong> ${item.explanation.purpose}</div>
+          <div class="exp-item">• <strong>Cách tìm:</strong> ${item.explanation.point}</div>
+          <div class="exp-item" style="color: #1c5c36;">• ${item.explanation.why_correct}</div>
+          <div class="exp-item"><strong>Các phương án khác:</strong></div>
+          <ul class="exp-wrong-list">${wrongHtml}</ul>
+        </div>
+
+        <div class="panel ${showVocab ? 'show' : ''}">
+          <div class="panel-title">📚 Từ vựng mới cần lưu ý</div>
+          <table class="vocab-table">
+            <thead>
+              <tr>
+                <th>Từ vựng</th>
+                <th>Cách đọc</th>
+                <th>Hán Việt</th>
+                <th>Nghĩa tiếng Việt</th>
+              </tr>
+            </thead>
+            <tbody>${vocabRows}</tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('lessonContent').classList.remove('hidden');
+      document.getElementById('finishScreen').classList.remove('show');
+      document.getElementById('prevBtn').disabled = currentIdx === 0;
+      document.getElementById('prevBtn').textContent = '← Bài trước';
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'inline-block';
+      nextBtn.disabled = false;
+      nextBtn.textContent = currentIdx === data.length - 1 ? 'Hoàn thành & xem kết quả 🎉' : 'Bài tiếp theo →';
+    }
+
+    createPetals();
+    render();
+  </script>
+</body>
+</html>
